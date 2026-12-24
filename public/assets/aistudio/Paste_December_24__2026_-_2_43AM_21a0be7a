@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفرقة الثانية 2️⃣ نظم المعلومات 💻 قطامية | مراجعة مبادئ التسويق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.9rem;
+            font-weight: 800;
+        }
+
+        header p {
+            margin: 0.25rem 0;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            color: #fde68a;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: 1.5rem auto;
+            padding: 0 1rem 3rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .stat-item {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .stat-item span.correct { color: var(--success); }
+        .stat-item span.wrong { color: var(--danger); }
+
+        .btn-reset {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.85rem 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Question Cards */
+        .q-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .q-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.85rem;
+            color: #0f172a;
+        }
+
+        .q-num {
+            display: inline-block;
+            background: var(--primary-light);
+            color: white;
+            padding: 0.1rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .opt-btn {
+            text-align: right;
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            padding: 0.65rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: 0.15s;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: var(--primary-light);
+        }
+
+        .opt-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .opt-btn.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .feedback {
+            margin-top: 0.75rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--success-bg); color: #166534; }
+        .feedback.no { background: var(--danger-bg); color: #991b1b; }
+
+        /* Essay Accordion */
+        .essay-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .essay-header {
+            padding: 1rem 1.25rem;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--primary);
+        }
+
+        .essay-body {
+            padding: 1.25rem;
+            display: none;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .essay-body.open {
+            display: block;
+        }
+
+        .essay-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        .essay-body th, .essay-body td {
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            text-align: right;
+        }
+
+        .essay-body th {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #0f172a;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-top: 2rem;
+        }
+
+        footer strong {
+            color: #fde68a;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>الفرقة الثانية 2️⃣ نظم المعلومات 💻 قطامية</h1>
+    <p>مراجعة شاملة لمادة: <strong>مبادئ التسويق</strong> (د/ سامح رجب)</p>
+    <div class="badge">✨ إعداد: أدهم ومصطفى ✨</div>
+</header>
+
+<div class="container">
+    <div class="stats-bar">
+        <div class="stat-item">✅ إجابات صحيحة: <span id="score-correct" class="correct">0</span></div>
+        <div class="stat-item">❌ إجابات خاطئة: <span id="score-wrong" class="wrong">0</span></div>
+        <div class="stat-item">📊 إجمالي المحلول: <span id="score-total">0</span></div>
+        <button class="btn-reset" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('mcq', this)">🔘 اختيار من متعدد</button>
+        <button class="tab-btn" onclick="openTab('tf', this)">✔️ صح أم خطأ</button>
+        <button class="tab-btn" onclick="openTab('essay', this)">📝 الأسئلة المقالية</button>
+    </div>
+
+    <!-- MCQ Section -->
+    <div id="mcq" class="tab-content active"></div>
+
+    <!-- True/False Section -->
+    <div id="tf" class="tab-content"></div>
+
+    <!-- Essay Section -->
+    <div id="essay" class="tab-content">
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س1: اذكر تعريف التسويق وبيان أهم نقاط الاختلاف بين التسويق والبيع؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>مفهوم التسويق:</strong> عملية تخطيط وتنفيذ ومراقبة أنشطة التسعير، الترويج والتوزيع، للأفكار والسلع والخدمات من خلال عمليات التبادل، من شأنها خدمة أهداف المنظمة والفرد.</p>
+                <table>
+                    <tr><th>التسويق</th><th>البيع</th></tr>
+                    <tr><td>التركيز على تلبية احتياجات المستهلك</td><td>التركيز على السلعة أو الخدمة</td></tr>
+                    <tr><td>يتم تحديد ما يريده المستهلك أولاً ثم ترجمته لسلعة</td><td>إنتاج السلعة أولاً ثم التفكير في كيفية بيعها</td></tr>
+                    <tr><td>التركيز على احتياجات السوق</td><td>التركيز على احتياجات الشركة</td></tr>
+                    <tr><td>التركيز على الأرباح المتحققة</td><td>التركيز على حجم المبيعات</td></tr>
+                    <tr><td>تخطيط طويل الأمد</td><td>تخطيط قصير الأمد</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س2: وضح أهداف الاستراتيجية التسويقية والفرق بينها وبين الخطة التسويقية؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>أهداف الاستراتيجية التسويقية:</strong> اكتساب عملاء جدد، زيادة المبيعات وتعظيم الإيرادات، توسيع نطاق الوصول للسوق، توجيه موارد الشركة لتلبية احتياجات العملاء، مراقبة الإنتاج لتقديم منتجات ذات قيمة عالية.</p>
+                <table>
+                    <tr><th>وجه المقارنة</th><th>الاستراتيجية التسويقية</th><th>الخطة التسويقية</th></tr>
+                    <tr><td>التركيز</td><td>الجمهور المستهدف وتحليل المنافسين</td><td>طريقة التنفيذ والخطوات التكتيكية</td></tr>
+                    <tr><td>التوقيت</td><td>توضع قبل القيام بأي عمل فعلي</td><td>توضع بعد إنشاء الاستراتيجية</td></tr>
+                    <tr><td>النطاق</td><td>طويلة الأجل</td><td>قصيرة المدى</td></tr>
+                    <tr><td>المرونة</td><td>أقل مرونة</td><td>قابلة للتكيف والتعديل</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س3: اذكر تعريف إدارة التسويق وأسباب إدراك المؤسسات لأهمية التسويق ودوره؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>إدارة التسويق:</strong> جهة مركزية تضطلع بوظائف تخطيط، توجيه، تنظيم، تنسيق ورقابة أوجه النشاط المتعلقة بانسياب المنتج من أماكن إنتاجه لحين وصوله للمستهلك النهائي.</p>
+                <p><strong>أسباب الأهمية:</strong> نقص الحصة السوقية، انخفاض المبيعات، نمو بطيء، تغيير السلوك الشرائي، ازدياد المنافسة، ازدياد نفقات التسويق.</p>
+                <p><strong>دور التسويق:</strong> الربط بين المؤسسة والسوق، قيادة الابتكار، إدارة العلاقة مع العملاء، تعزيز الميزة التنافسية، تحسين الكفاءة التشغيلية، قيادة التحول الرقمي.</p>
+            </div>
+        </div>
+
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س4: اذكر تعريف التسويق المباشر وأشكاله ومشكلاته وحلولها؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>التسويق المباشر:</strong> اتصالات مباشرة عبر وسائل غير شخصية مع زبائن مختارين للحصول على استجابة فورية.</p>
+                <p><strong>أشكاله:</strong> التسويق بالكتالوج، بالهاتف، بالبريد المباشر، إعلانات الاستجابة المباشرة، بالأكشاك.</p>
+                <p><strong>أبرز المشكلات والحلول:</strong> التكاليف المرتفعة (التحول للرقمي)، صعوبة الوصول للجمهور (تحسين القوائم)، ردود فعل سلبية (محتوى ذو قيمة وتوقيت مناسب)، صعوبة قياس النتائج (أكواد تتبع)، المنافسة الشرسة (عروض مميزة)، نقص المدربين (التدريب).</p>
+            </div>
+        </div>
+
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س5: اذكر تعريف التسويق البيئي وأهم الاختلافات بين المزيج التقليدي والأخضر؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>التسويق البيئي:</strong> عملية تصميم وترويج وتسعير وتوزيع المنتجات أو الخدمات بطريقة صديقة للبيئة ومستدامة.</p>
+                <table>
+                    <tr><th>وجه المقارنة</th><th>المزيج التقليدي</th><th>المزيج الأخضر</th></tr>
+                    <tr><td>الهدف</td><td>زيادة حجم المبيعات ونموها</td><td>النمو مع مراعاة البيئة والمجتمع</td></tr>
+                    <tr><td>الموارد</td><td>تسخيرها لهدف المبيعات</td><td>المحافظة عليها واستخدامها بحرص</td></tr>
+                    <tr><td>العلاقة مع الزبون</td><td>الاستجابة لجميع حاجاته دون الاهتمام بالبيئة</td><td>توجيه الزبون وحمايته من العادات الضارة</td></tr>
+                    <tr><td>السوق</td><td>شاملة ومتسعة جغرافياً</td><td>محددة بدقة</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="essay-card">
+            <div class="essay-header" onclick="toggleEssay(this)">
+                <span>س6: اذكر تعريف التسويق بالعلاقات والشركات التي يناسبها؟</span>
+                <span>➕</span>
+            </div>
+            <div class="essay-body">
+                <p><strong>التعريف:</strong> نشاط مبني على إقامة علاقات شخصية، وتفاعلية، ودائمة مع الزبائن وأصحاب المصلحة الآخرين والسعي للحفاظ عليها وتقويتها من خلال الالتزام والثقة والتعاون المتبادل.</p>
+                <p><strong>الشركات المناسبة:</strong> شركات لديها قاعدة عملاء فعلية، منتجات قابلة للتكرار، منتجات عالية القيمة أو معقدة، علامات فاخرة، شركات صغيرة ومتوسطة، منتجات قابلة للتخصيص، شركات تسعى لبناء مجتمع، دعم ما بعد البيع، القطاع الصحي.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2026 | موقع <strong>الفرقة الثانية 2️⃣ نظم المعلومات 💻 قطامية</strong> — من إعداد <strong>أدهم ومصطفى</strong>
+</footer>
+
+<script>
+const mcqData = [
+    { q: "إحدى مراحل تطور التسويق حيث كان الإنتاج هو الشغل الشاغل للإدارة وكانت إمكانيات الإنتاج قاصرة على إشباع السوق:", opts: ["التوجه الإنتاجي", "التوجه بالمنتج", "التوجه البيعي", "التوجه التسويقي"], a: 0 },
+    { q: "مرحلة توجهت فيها الاهتمامات لعمل تحسينات مستمرة بالمنتج بحد ذاته دون مراعاة من يستهلكه:", opts: ["التوجه الإنتاجي", "التوجه بالمنتج", "التوجه البيعي", "التوجه التسويقي"], a: 1 },
+    { q: "مرحلة أصبح فيها الاهتمام بالبيع بصرف النظر عن رغبات المستهلكين باستخدام رجال البيع:", opts: ["التوجه الإنتاجي", "التوجه بالمنتج", "التوجه البيعي", "التوجه التسويقي"], a: 2 },
+    { q: "مرحلة توجهت فيها المؤسسات نحو النظرة التسويقية عندما أدركت أن النظرة البيعية لم تعط ثمارها:", opts: ["التوجه الإنتاجي", "التوجه بالمنتج", "التوجه البيعي", "التوجه التسويقي"], a: 3 },
+    { q: "المنفعة التي تعبر عن القيمة المستحدثة من تشكيل المواد الأولية إلى منتجات:", opts: ["الشكلية", "المكانية", "الزمانية", "الحيازية"], a: 0 },
+    { q: "المنفعة التي تحققها المنتجات في الوقت الذي يحتاجه الزبائن مثل آلة سحب النقود (24 ساعة):", opts: ["الشكلية", "المكانية", "الزمانية", "الحيازية"], a: 2 },
+    { q: "المنفعة التي تحققها المنتجات في المكان الذي يحتاجه الزبائن مثل توفير الصحف أمام البيوت:", opts: ["الشكلية", "المكانية", "الزمانية", "الحيازية"], a: 1 },
+    { q: "القيمة المكتسبة لتملك الزبائن للمنتجات والسيطرة عليها والتصرف بها:", opts: ["الشكلية", "المكانية", "الزمانية", "الحيازية"], a: 3 },
+    { q: "حالة من الشعور بالحرمان عند الفرد تثير نوعاً من الضيق والتوتر وعدم الراحة:", opts: ["الحاجات", "الرغبات", "الطلب", "السلع"], a: 0 },
+    { q: "مرحلة متقدمة من الحاجات وهي الوسائل التي تستخدم لتلبية الحاجات:", opts: ["المنتج", "الرغبات", "الطلب", "السلع"], a: 1 },
+    { q: "رغبات لمنتجات معينة مدعمة بقدرة على شرائها:", opts: ["المنتج", "الرغبات", "الطلب", "السلع"], a: 2 },
+    { q: "مجموع القوى أو الشروط التي في ضوئها يتخذ المشترون والبائعون قرارات ينتج عنها انتقال السلع والخدمات:", opts: ["المنتج", "الرغبات", "الطلب", "السوق"], a: 3 },
+    { q: "منتجات مادية يدركها الزبائن باللمس أو الرؤية أو التذوق أو الشم مثل الملابس:", opts: ["الحاجات", "الرغبات", "الطلب", "السلع"], a: 3 },
+    { q: "منتجات غير مادية تقدم منافع مالية أو قانونية أو صحية مثل شركات التأمين:", opts: ["الحاجات", "الخدمات", "الطلب", "السلع"], a: 1 },
+    { q: "من أدوار نشاط التسويق في مؤسسات الأعمال:", opts: ["الربط بين المؤسسة والسوق", "إدارة العلاقة مع العملاء", "تحسين الكفاءة التشغيلية", "كل ما سبق"], a: 3 },
+    { q: "من أسباب إدراك المؤسسات لأهمية التسويق:", opts: ["نقص في الحصة السوقية", "نمو بطيء", "تغيير السلوك الشرائي", "كل ما سبق"], a: 3 },
+    { q: "جهة مركزية تضطلع بتخطيط وتوجيه وتنظيم ورقابة انسياب المنتج لحين وصوله للمستهلك:", opts: ["إدارة التسويق", "الخطة التسويقية", "الاستراتيجية التسويقية", "التسويق"], a: 0 },
+    { q: "الخطة طويلة الأجل التي تضعها الشركة لفهم احتياجات عملائها المستهدفين والوصول إليهم:", opts: ["إدارة التسويق", "الخطة التسويقية", "الاستراتيجية التسويقية", "التسويق"], a: 2 },
+    { q: "استراتيجية تشير إلى تسويق الشركة خدماتها إلى شركات أخرى:", opts: ["B2B", "B2C", "قشط السوق", "مسح السوق"], a: 0 },
+    { q: "استراتيجية تركز على إنشاء رسائل لجمهور واسع ونشرها عبر التلفزيون والراديو:", opts: ["تحسين محرك البحث", "المحتوى", "عبر وسائل الإعلام", "القائم على الحساب"], a: 2 },
+    { q: "استراتيجية تنطوي على تسويق عبر الإنترنت من خلال مقاطع الفيديو والمدونات:", opts: ["تحسين محرك البحث", "المحتوى", "عبر وسائل الإعلام", "القائم على الحساب"], a: 1 },
+    { q: "استراتيجية تنطوي على إرسال رسائل تسويقية إلى حسابات محددة عالية القيمة:", opts: ["تحسين محرك البحث", "المحتوى", "عبر وسائل الإعلام", "القائم على الحساب"], a: 3 },
+    { q: "استراتيجية تشير إلى تسويق الشركة خدماتها إلى المستهلكين:", opts: ["B2B", "B2C", "قشط السوق", "مسح السوق"], a: 1 },
+    { q: "استراتيجية تسويق للمنتج بطريقة لا يدركها العملاء مع عدم الكشف عن الهوية الحقيقية للمعلن:", opts: ["السري", "المدفوعة", "العلاقات", "المسبب"], a: 0 },
+    { q: "استراتيجية تركز على إقناع العملاء بالشراء عبر تعزيز العلاقات وتحسين ولائهم:", opts: ["السري", "المدفوعة", "العلاقات", "المسبب"], a: 2 },
+    { q: "استراتيجية تعمل على تنفيذ مختلف الاستراتيجيات لتلبية احتياجات عملاء متنوعين:", opts: ["السري", "المدفوعة", "العلاقات", "المتنوع"], a: 3 },
+    { q: "السلع التي تستخدم لفترات طويلة وعمرها يدوم لسنوات ومعدل تكرار شرائها بطيء:", opts: ["المعمرة", "غير المعمرة", "الاستهلاكية", "الميسرة"], a: 0 },
+    { q: "السلع التي تستهلك بسرعة في مرة واحدة أو عدد محدود من المرات:", opts: ["المعمرة", "غير المعمرة", "الاستهلاكية", "الميسرة"], a: 1 },
+    { q: "السلع التي يشتريها المستهلك لإشباع حاجاته وتُشترى بهدف استهلاكها مباشرة:", opts: ["المعمرة", "غير المعمرة", "الاستهلاكية", "الميسرة"], a: 2 },
+    { q: "السلع سهلة المنال والوقت والجهد المبذول في شرائها محدود جداً:", opts: ["المعمرة", "غير المعمرة", "الاستهلاكية", "الميسرة"], a: 3 },
+    { q: "السلع التي تحتاج لوقت ومجهود من المستهلك للمفاضلة والاختيار:", opts: ["المعمرة", "غير المعمرة", "الاستهلاكية", "الانتقائية"], a: 3 },
+    { q: "السلع التي يقتصر استهلاكها على فئة محددة كالسلع المستوردة والكمالية:", opts: ["المعمرة", "غير المعمرة", "الخاصة", "الانتقائية"], a: 2 },
+    { q: "السلع التي لا يرغب المستهلك في شرائها إلا بجهود بيعية فائقة مثل بوالص التأمين:", opts: ["غير المنشودة", "غير المعمرة", "الخاصة", "الانتقائية"], a: 0 },
+    { q: "المنتجات التي تشترى لاستعمالها في الأعمال وليس للاستهلاك الشخصي:", opts: ["غير المنشودة", "غير المعمرة", "الإنتاجية", "الانتقائية"], a: 2 },
+    { q: "مرحلة يبدأ فيها المنتج كفكرة تتصورها بذهنك ثم تطرحه في السوق:", opts: ["توليد الفكرة", "تقديم المنتج في السوق", "النمو", "الانحدار"], a: 0 },
+    { q: "مرحلة يطرح فيها المنتج دون أن يكون للمستهلكين أي فكرة عنه ولا يوجد له سوق:", opts: ["توليد الفكرة", "تقديم المنتج في السوق", "النمو", "الانحدار"], a: 1 },
+    { q: "مرحلة تبدأ فيها المبيعات بالزيادة السريعة بسبب ارتفاع قناعات المستهلكين:", opts: ["توليد الفكرة", "تقديم المنتج في السوق", "النمو", "الانحدار"], a: 2 },
+    { q: "أطول مراحل دورة حياة المنتج ويحاول المسوقون البقاء فيها أطول وقت ممكن:", opts: ["توليد الفكرة", "تقديم المنتج", "النمو", "النضوج أو التشبع"], a: 3 },
+    { q: "آخر مرحلة من مراحل دورة حياة المنتج وينخفض فيها الطلب الكلي باستمرار:", opts: ["توليد الفكرة", "تقديم المنتج", "النمو", "الانحدار"], a: 3 },
+    { q: "سياسة ترمي لتوسيع خط المنتجات بإضافة سلع أو أصناف أو أحجام جديدة:", opts: ["التنويع", "التبسيط", "التنميط", "التمييز"], a: 0 },
+    { q: "سياسة تقتصر على إنتاج عدد قليل من المنتجات لضمان الجودة:", opts: ["التنويع", "التبسيط", "التنميط", "التمييز"], a: 1 },
+    { q: "سياسة ترمي لوضع مواصفات قياسية ثابتة لإنتاج جميع وحدات السلعة الواحدة:", opts: ["التنويع", "التبسيط", "التنميط", "التمييز"], a: 2 },
+    { q: "الاسم أو الرمز أو الرسم بغرض التعريف بسلعة وتمييزها عن غيرها:", opts: ["الاسم التجاري", "الماركة", "التنميط", "التمييز"], a: 1 },
+    { q: "لفظ يطلق على السلعة أو المؤسسة لتمييزها عن غيرها من المؤسسات:", opts: ["التنويع", "الاسم التجاري", "التنميط", "التمييز"], a: 1 },
+    { q: "استراتيجية توزيع تتمثل في خلق تفضيل لدى المستهلك لماركة معينة فيطلبها في نقاط البيع:", opts: ["السحب", "الدفع", "التنميط", "التمييز"], a: 0 },
+    { q: "استراتيجية توزيع تتمثل في حث الموزعين وتجار التجزئة لبيع المنتجات للمستهلكين:", opts: ["السحب", "الدفع", "التنميط", "التمييز"], a: 1 },
+    { q: "عملية تصميم وترويج وتسعير وتوزيع المنتجات بطريقة صديقة للبيئة ومستدامة:", opts: ["المباشر", "البيئي", "الإلكتروني", "التقليدي"], a: 1 },
+    { q: "من أنشطة التسويق الأخضر:", opts: ["تطوير منتجات صديقة للبيئة", "أساليب إنتاج مستدامة", "توصيل الفوائد البيئية", "كل ما سبق"], a: 3 },
+    { q: "نمت أهمية التسويق الأخضر مدفوعة بعوامل منها:", opts: ["الاهتمامات البيئية", "المسؤولية الاجتماعية", "الميزة التنافسية", "كل ما سبق"], a: 3 },
+    { q: "الأشخاص المقتنعون بفلسفة التسويق الأخضر ويرغبون بشراء المنتجات الخضراء:", opts: ["العميل الأخضر", "المزودون", "السياسيون", "كل ما سبق"], a: 0 },
+    { q: "الأشخاص الذين يعملون ضمن مظلة التسويق الأخضر ويتعاملون مع المواد الصديقة للبيئة:", opts: ["العميل الأخضر", "المزودون", "السياسيون", "كل ما سبق"], a: 1 },
+    { q: "الأشخاص الذين لهم تأثير على القرار الحكومي لاستصدار قوانين للتوجه البيئي:", opts: ["العميل الأخضر", "المزودون", "السياسيون", "كل ما سبق"], a: 2 },
+    { q: "استراتيجية تسويق بالعلاقات تقوم على تقديم مكافآت ونقاط وخصومات على الشراء المتكرر:", opts: ["برامج الولاء", "التواصل المستمر", "التخصيص", "الاستماع لملاحظات العملاء"], a: 0 },
+    { q: "استراتيجية تقدم خدمات ومنتجات مخصصة حسب تفضيلات وسجل شراء العميل:", opts: ["برامج الولاء", "التواصل المستمر", "التخصيص", "الاستماع لملاحظات العملاء"], a: 2 },
+    { q: "استراتيجية تقوم بالرد السريع والمهني على الشكاوى وحل المشكلات:", opts: ["برامج الولاء", "التواصل المستمر", "خدمة عملاء ممتازة واستباقية", "الاستماع للملاحظات"], a: 2 },
+    { q: "استراتيجية تقوم بجمع الملاحظات عبر استطلاعات لتحسين المنتجات:", opts: ["برامج الولاء", "التواصل المستمر", "خدمة عملاء ممتازة", "الاستماع لملاحظات العملاء"], a: 3 },
+    { q: "استراتيجية تقوم بربط العلامة التجارية بقضايا إنسانية أو بيئية:", opts: ["برامج الولاء", "التواصل المستمر", "خدمة عملاء ممتازة", "بناء علاقات عاطفية وإنسانية"], a: 3 },
+    { q: "استراتيجية تستخدم أنظمة إدارة علاقات العملاء لتحليل البيانات:", opts: ["برامج الولاء", "التواصل المستمر", "خدمة عملاء ممتازة", "الاعتماد على التكنولوجيا الذكية"], a: 3 },
+    { q: "استراتيجية تنشئ مجتمعات على الإنترنت تضم العملاء المخلصين:", opts: ["بناء مجتمع من العملاء", "التواصل المستمر", "خدمة عملاء ممتازة", "التكنولوجيا الذكية"], a: 0 },
+    { q: "ممارسة مضللة يقوم فيها المسوقون بخلق حاجات جديدة غير معروفة:", opts: ["خلق الحاجات الوهمية", "تضليل المستهلك", "بيع منتجات غير آمنة", "التقادم السريع"], a: 0 },
+    { q: "ممارسة مضللة يقدم فيها المسوقون منتجات بمواد مغشوشة أو غلاف خادع:", opts: ["خلق الحاجات الوهمية", "تضليل المستهلك", "بيع منتجات غير آمنة", "التقادم السريع"], a: 1 },
+    { q: "ممارسة مضللة تقدم سلعاً متدنية الجودة تنتج عنها مخاطر صحية:", opts: ["خلق الحاجات الوهمية", "تضليل المستهلك", "بيع منتجات غير آمنة", "التقادم السريع"], a: 2 },
+    { q: "ممارسة تقدم سلعاً متدنية لأصحاب الدخل الضعيف بنفس سعر السلع الأفضل:", opts: ["خلق الحاجات الوهمية", "تضليل المستهلك", "التمييز ضد المستهلكين", "التقادم السريع"], a: 2 },
+    { q: "القدرة على تخفيض التكاليف مما يوقف معظم المنافسين عن العمل:", opts: ["توقف إنشاء مشروعات", "السيطرة على منافسيها", "استراتيجية السيطرة بالتكاليف", "التقادم السريع"], a: 2 }
+];
+
+const tfData = [
+    { q: "يعرف التسويق بأنه عملية تخطيط وتنفيذ ومراقبة أنشطة التسعير والترويج والتوزيع للأفكار والسلع والخدمات.", a: true },
+    { q: "المنفعة الشكلية هي القيمة المستحدثة من تشكيل المواد الأولية والأجزاء إلى منتجات.", a: true },
+    { q: "المنفعة الزمانية هي القيمة التي تحققها المنتجات في الوقت الذي يحتاجه الزبائن مثل ماكينات الصراف 24 ساعة.", a: true },
+    { q: "المنفعة المكانية هي القيمة التي تحققها المنتجات في المكان الذي يحتاجه الزبائن.", a: true },
+    { q: "المنفعة الحيازية هي القيمة المكتسبة لتملك الزبائن للمنتجات والسيطرة عليها.", a: true },
+    { q: "المنفعة المعلوماتية هي القيمة المضافة للمنتجات من خلال فتح تدفق ثنائي للمعلومات.", a: true },
+    { q: "الحاجات هي حالة من الشعور بالحرمان عند الفرد تثير الضيق والتوتر وعدم الراحة.", a: true },
+    { q: "تمثل الرغبات مرحلة متقدمة من الحاجات فالرغبة أوسع من الحاجات.", a: true },
+    { q: "يتمثل الطلب في الرغبات لمنتجات معينة مدعمة بقدرة على شرائها.", a: true },
+    { q: "الخدمات هي منتجات مادية يدركها الزبائن باللمس أو الرؤية أو التذوق.", a: false, fix: "التصحيح: السلع" },
+    { q: "السلع منتجات غير مادية تقدم منافع مالية أو قانونية أو صحية.", a: false, fix: "التصحيح: الخدمات" },
+    { q: "السوق هو الحصول على شيء مرغوب من فرد مقابل تقديم شيء مرغوب لآخر.", a: false, fix: "التصحيح: التبادل" },
+    { q: "التبادل هو مجموع القوى أو الشروط التي يتخذ فيها المشترون والبائعون قرارات.", a: false, fix: "التصحيح: السوق" },
+    { q: "الاستراتيجية التسويقية أكثر مرونة من الخطة التسويقية.", a: false, fix: "التصحيح: أقل مرونة" },
+    { q: "الاستراتيجية التسويقية قصيرة المدى بينما الخطة التسويقية طويلة المدى.", a: false, fix: "التصحيح: الاستراتيجية طويلة المدى والخطة قصيرة المدى" },
+    { q: "الاستراتيجية التسويقية يتم وضعها بعد القيام بالخطة التسويقية.", a: false, fix: "التصحيح: قبل القيام بأي عمل" },
+    { q: "المزيج التسويقي يتكون من المنتج، السعر، المكان، الترويج.", a: true },
+    { q: "السعر المستقر يثبت خلال فترة معينة حتى لو حدثت تغيرات في العوامل المؤثرة.", a: true },
+    { q: "السعر التفاوضي يتم تعديله مع كل تغير هام في التكاليف أو الطلب.", a: false, fix: "التصحيح: السعر المتغير" },
+    { q: "السعر المتغير هو بيع السلعة لجميع المستهلكين تحت نفس الظروف بنفس السعر.", a: false, fix: "التصحيح: السعر الموحد" },
+    { q: "السعر الموحد يتم بناءً على التفاوض بين البائع والمشتري.", a: false, fix: "التصحيح: السعر التفاوضي" },
+    { q: "الأسعار الكسرية (مثل 9.95 ج) توحي للمستهلك بأن السعر أقل من 10 جنيهات.", a: true },
+    { q: "الأسعار المعتادة هي التي يلجأ فيها البائع لتسعير السلعة بـ 9.95 ج.", a: false, fix: "التصحيح: الأسعار الكسرية" },
+    { q: "الأسعار الكسرية هي الأسعار التي يتوقع المستهلك دفعها عادة للسلعة.", a: false, fix: "التصحيح: الأسعار المعتادة" },
+    { q: "أسعار الاستدراج تعتمد على تخفيض سعر سلعة رئيسية لجذب المشتري للمحل.", a: true },
+    { q: "قنوات التوزيع هي المسلك الذي تسلكه السلعة منذ خروجها من المنتج للمستعمل النهائي.", a: true },
+    { q: "الدعاية تعرف بأنها نشر مجاني لأنشطة المؤسسة لجماهير محددة.", a: true },
+    { q: "التسويق المباشر عبارة عن اتصالات مباشرة عبر وسائل غير شخصية مع زبائن مختارين.", a: true },
+    { q: "في التسويق البيئي يعتبر المزودون هم العملاء المقتنعين بفلسفة التسويق الأخضر.", a: false, fix: "التصحيح: العملاء" },
+    { q: "في التسويق البيئي يعتبر العملاء هم الذين يتعاملون مع المواد والتجهيزات الصديقة للبيئة.", a: false, fix: "التصحيح: المزودون" },
+    { q: "من عناصر التسويق بالعلاقات: الثقة، الالتزام، التعاطف، التبادلية، والقيمة المشتركة.", a: true },
+    { q: "التعاطف يعني تقديم كل طرف امتيازات للآخر مقابل نفس الامتيازات لاحقاً.", a: false, fix: "التصحيح: التبادلية" },
+    { q: "أخلاقيات التسويق هي المعايير التي تحكم تصرفات المسوقين وبما يحملونه من قيم خلقية.", a: true },
+    { q: "من تحديات التسويق الإلكتروني: التحديات التنظيمية، تكلفة الموقع، اللغة والثقافة، والخصوصية والأمن.", a: true }
+];
+
+let correctCount = 0;
+let wrongCount = 0;
+
+function updateStats() {
+    document.getElementById('score-correct').textContent = correctCount;
+    document.getElementById('score-wrong').textContent = wrongCount;
+    document.getElementById('score-total').textContent = correctCount + wrongCount;
+}
+
+function renderMCQ() {
+    const container = document.getElementById('mcq');
+    container.innerHTML = '';
+    mcqData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        const optsHtml = item.opts.map((opt, i) =>
+            `<button class="opt-btn" onclick="checkMCQ(this, ${i}, ${item.a})">${opt}</button>`
+        ).join('');
+        card.innerHTML = `
+            <div class="q-title"><span class="q-num">${idx + 1}</span>${item.q}</div>
+            <div class="options">${optsHtml}</div>
+            <div class="feedback"></div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function checkMCQ(btn, chosen, correct) {
+    const card = btn.closest('.q-card');
+    const buttons = card.querySelectorAll('.opt-btn');
+    const fb = card.querySelector('.feedback');
+
+    buttons.forEach(b => b.disabled = true);
+    if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.textContent = "🎉 إجابة صحيحة! أحسنت.";
+        fb.className = "feedback show ok";
+        correctCount++;
+    } else {
+        btn.classList.add('wrong');
+        buttons[correct].classList.add('correct');
+        fb.textContent = "❌ إجابة خاطئة! الإجابة الصحيحة موضحة باللون الأخضر.";
+        fb.className = "feedback show no";
+        wrongCount++;
+    }
+    updateStats();
+}
+
+function renderTF() {
+    const container = document.getElementById('tf');
+    container.innerHTML = '';
+    tfData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        const fixText = item.fix ? item.fix.replace(/'/g, "\\'") : '';
+        card.innerHTML = `
+            <div class="q-title"><span class="q-num">${idx + 1}</span>${item.q}</div>
+            <div class="options">
+                <button class="opt-btn" onclick="checkTF(this, true, ${item.a}, '${fixText}')">✔️ صح</button>
+                <button class="opt-btn" onclick="checkTF(this, false, ${item.a}, '${fixText}')">❌ خطأ</button>
+            </div>
+            <div class="feedback"></div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function checkTF(btn, chosen, correct, fix) {
+    const card = btn.closest('.q-card');
+    const buttons = card.querySelectorAll('.opt-btn');
+    const fb = card.querySelector('.feedback');
+
+    buttons.forEach(b => b.disabled = true);
+    if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.textContent = "🎉 إجابة صحيحة!" + (fix ? " (" + fix + ")" : "");
+        fb.className = "feedback show ok";
+        correctCount++;
+    } else {
+        btn.classList.add('wrong');
+        buttons[correct ? 0 : 1].classList.add('correct');
+        fb.textContent = "❌ إجابة خاطئة!" + (fix ? " (" + fix + ")" : "");
+        fb.className = "feedback show no";
+        wrongCount++;
+    }
+    updateStats();
+}
+
+function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+
+function toggleEssay(header) {
+    const body = header.nextElementSibling;
+    const icon = header.querySelector('span:last-child');
+    body.classList.toggle('open');
+    icon.textContent = body.classList.contains('open') ? '➖' : '➕';
+}
+
+function resetQuiz() {
+    correctCount = 0;
+    wrongCount = 0;
+    updateStats();
+    renderMCQ();
+    renderTF();
+}
+
+renderMCQ();
+renderTF();
+</script>
+</body>
+</html>

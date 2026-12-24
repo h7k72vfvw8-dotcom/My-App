@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #edf6f1;
+  --color-brand-100: #d4e9de;
+  --color-brand-200: #b2d8c5;
+  --color-brand-500: #147a50;
+  --color-brand-600: #0d623f;
+  --color-brand-700: #09492f;
+  --color-brand-800: #073824;
+  --color-brand-900: #05291a;
+
+  --color-sand-50: #faf9f5;
+  --color-sand-100: #f2efe7;
+  --color-sand-200: #e7e1d3;
+
+  --color-gold-50: #fbf6e8;
+  --color-gold-100: #f3e4be;
+  --color-gold-200: #e7cb88;
+  --color-gold-500: #c99726;
+  --color-gold-700: #87610f;
+
+  --color-ink: #172721;
+
+  --color-forest-850: #13221c;
+  --color-forest-900: #0f1b16;
+  --color-forest-950: #09110e;
+
+  --font-display: "Readex Pro", "Cairo", sans-serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:focus-visible:outline-brand-500;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
